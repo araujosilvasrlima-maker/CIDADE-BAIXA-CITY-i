@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Brasil Play Cidade Baixa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#070010;
+  --neon:#b98cff;
+  --glass:rgba(255,255,255,.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:radial-gradient(circle at top,#3b0fff,var(--bg));
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* PARTÍCULAS */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+/* NEON */
+.neon{
+  text-shadow:
+    0 0 6px var(--neon),
+    0 0 16px var(--neon),
+    0 0 32px var(--neon);
+}
+
+/* MENU */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(12px);
+  z-index:10;
+}
+
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:1.4em;
+  font-weight:800;
+}
+
+.menu{
+  position:relative;
+}
+
+.menu-btn{
+  cursor:pointer;
+  font-weight:700;
+}
+
+.menu-list{
+  position:absolute;
+  right:0;
+  top:42px;
+  background:var(--glass);
+  border-radius:18px;
+  overflow:hidden;
+  display:none;
+  box-shadow:0 0 30px rgba(185,140,255,.8);
+}
+
+.menu-list a{
+  display:block;
+  padding:14px 30px;
+  text-decoration:none;
+  color:#fff;
+  transition:.3s;
+}
+
+.menu-list a:hover{
+  background:rgba(255,255,255,.15);
+}
+
+.menu:hover .menu-list{
+  display:block;
+}
+
+/* SEÇÕES */
+section{
+  max-width:1200px;
+  margin:auto;
+  padding:120px 20px 90px;
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:3.4em;
+  font-weight:800;
+}
+
+.hero p{
+  margin-top:22px;
+  max-width:780px;
+  margin-inline:auto;
+  opacity:.92;
+  font-size:1.05em;
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:32px;
+}
+
+.card{
+  background:var(--glass);
+  padding:34px;
+  border-radius:28px;
+  backdrop-filter:blur(14px);
+  animation:float 4s ease-in-out infinite;
+  box-shadow:0 0 30px rgba(185,140,255,.6);
+  transition:.4s;
+}
+
+.card:nth-child(2){animation-delay:1s}
+.card:nth-child(3){animation-delay:2s}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-14px)}
+  100%{transform:translateY(0)}
+}
+
+.card:hover{
+  transform:translateY(-22px) scale(1.04);
+}
+
+.card h3{
+  margin-bottom:12px;
+}
+
+/* BOTÃO */
+.btn{
+  display:inline-block;
+  margin-top:18px;
+  padding:14px 34px;
+  background:#fff;
+  color:#000;
+  border-radius:30px;
+  font-weight:800;
+  text-decoration:none;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:45px;
+  opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <div class="nav">
+    <div class="logo neon">BRASIL PLAY</div>
+    <div class="menu">
+      <div class="menu-btn neon">MENU</div>
+      <div class="menu-list">
+        <a href="#geral">Geral</a>
+        <a href="#historia">História</a>
+        <a href="#comunidade">Comunidade</a>
+        <a href="https://discord.gg/6VrABRumj" target="_blank">Entrar</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="geral">
+  <h1 class="neon">BRASIL PLAY CIDADE BAIXA</h1>
+  <p>
+    Servidor SA-MP RP <b>novo e recriado</b>, focado em evolucao,
+    organizacao e diversao real. Aqui cada jogador constroi
+    sua propria historia desde o inicio.
+  </p>
+</section>
+
+<section id="historia">
+  <h2 class="neon"> NOSSA HISTORIA</h2>
+  <div class="grid">
+    <div class="card">
+      A <b class="neon">Brasil Play Cidade Baixa</b> nasceu com o
+      objetivo de criar uma comunidade justa, organizada e
+      diferente dos servidores comuns.  
+      <br><br>
+      Somos um <b>servidor novo</b>, recriado do zero, com ideias
+      modernas e administraCAo presente.
+    </div>
+  </div>
+</section>
+
+<section id="comunidade">
+  <h2 class="neon">COMUNIDADE</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Donos</h3>
+      <span class="neon">The urso</span><br>
+      <span class="neon">Lucas</span>
+    </div>
+
+    <div class="card">
+      <h3>Administração</h3>
+      <span class="neon">staff Joker</span><br>
+      <span class="neon">Filipe</span>
+    </div>
+
+    <div class="card">
+      <h3>IP</h3>
+      WhatsApp:<br>
+      <b class="neon">ZAP:63 99133-9941</b> <br><br>
+      <b class="neon">IP: 168.222.251.98:2315 SERVIDOR ON 
+     <a class="btn" href="https://discord.gg/6VrABRumj" target="_blank">Entrar no Discord</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+© 2026 • Brasil Play Cidade Baixa • Servidor Novo RP
+</footer>
+
+<script>
+/* PARTÍCULAS */
+const c=document.getElementById("particles"),ctx=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let p=[];
+for(let i=0;i<110;i++)
+  p.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+1,v:Math.random()+.3});
+function anim(){
+  ctx.clearRect(0,0,c.width,c.height);
+  p.forEach(o=>{
+    ctx.beginPath();
+    ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(185,140,255,.85)";
+    ctx.fill();
+    o.y-=o.v;
+    if(o.y<0)o.y=c.height;
+  });
+  requestAnimationFrame(anim);
+}
+anim();
+</script>
+
+</body>
+</html>
